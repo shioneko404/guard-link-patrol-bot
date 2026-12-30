@@ -27,6 +27,7 @@ const {
 const config = require('./config.json');
 const { scanMessage } = require('./lib/urlScanner');
 const { getGuildConfig, setGuildConfig } = require('./lib/guildStore');
+const { login } = require('./lib/login');
 
 const LIMIT = config.warningsBeforeKick;
 const EPHEMERAL = MessageFlags.Ephemeral;
@@ -504,4 +505,4 @@ client.once('clientReady', async () => {
 client.on('error', (err) => console.error('Discord client 錯誤：', err));
 process.on('unhandledRejection', (err) => console.error('未處理的 Promise 錯誤：', err));
 
-client.login(process.env.DISCORD_TOKEN);
+login(client, process.env.DISCORD_TOKEN);
